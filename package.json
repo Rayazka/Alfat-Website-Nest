@@ -1,0 +1,15 @@
+{
+  "name": "alfath-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "build": "npm run build -w @alfath/api && npm run build -w @alfath/web",
+    "lint": "npm run lint -w @alfath/api && npm run lint -w @alfath/web",
+    "typecheck": "npm run typecheck -w @alfath/api && npm run typecheck -w @alfath/web",
+    "test": "npm run test -w @alfath/api"
+  }
+}
