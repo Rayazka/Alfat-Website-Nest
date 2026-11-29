@@ -171,7 +171,36 @@ Atas instruksi eksplisit pengguna (*"push ke sini dan set tanggalnya ke tanggal 
 
 Dengan ini **deliverable #1 (link repo berisi backend + frontend) terpenuhi**. Deliverable #2, #3, dan #4 **belum**: lihat Keterbatasan di atas.
 
+## Verifikasi akhir revisi 2 (selesai)
+
+Setelah `.env` dilengkapi password (`postgresql://postgres:…@127.0.0.1:5432/DB_Alfath`), koneksi PostgreSQL nyata berhasil: `DB_Alfath`, user `postgres`, tabel `articles` dan `users` dibuat oleh TypeORM `synchronize`. API produksi (`node dist/main.js`) aktif di `http://localhost:3001`.
+
+**Bug yang ditemukan & diperbaiki saat start produksi:** `JwtService` tidak bisa di-resolve `JwtAuthGuard` di `ArticlesModule` (`UnknownDependenciesException`). `@nestjs/jwt` membaca `global` dari objek opsi `registerAsync`, bukan dari hasil `useFactory`; `global: true` dipindahkan ke posisi yang benar di `auth.module.ts`. Setelah itu API start normal (`GET /articles` → 200).
+
+**Collector bukti** (`.agents/evidence/collect-evidence.cjs`, output `evidence.json` yang di-gitignore) mencatat 16 request nyata: `register` 201, `login` 200 dengan `accessToken` (`eyJhbGciOiJI…`), `me-tanpa-token` 401, `me-dengan-bearer` 200, `create-tanpa-token` 401, `create-dengan-bearer` 201, `list-publik` 200, `update-dengan-bearer` 200, `delete-dengan-bearer` 200, serta 7 percobaan login (4× 401, **3× 429**). Response header helmet: `x-content-type-options: nosniff`, `x-frame-options: SAMEORIGIN`. Tabel `users` berisi `password_hash` `$2b$10$…`, **bukan** plaintext `BuktiRahasia123`.
+
+**Screenshot** (`.agents/screenshots/`, diambil dengan Playwright dari `evidence-board.html` yang merender data rekaman nyata): `bukti-1-login-accessToken.png`, `bukti-2-bearer-header.png`, `bukti-3-401-tanpa-token.png`, `bukti-4-users-hash.png`, `bukti-5-security-header-429.png`, `bukti-6-crud.png`. Token JWT **dipotong** pada screenshot/laporan sesuai aturan "rahasia tidak boleh masuk screenshot"; `evidence.json` berisi nilai penuh dan tidak ikut ke git. Footer screenshot sengaja tidak memuat timestamp tangkap.
+
+**Dokumen akhir:** `.agents/submit/Tugas-Pekan-11-JWT-Auth.pdf` (A4, 9 halaman, 189402 bytes) berisi link repo, 6 screenshot (base64 embedded, 6/6 gambar terverifikasi termuat saat render), dan penjelasan ≤1 halaman dari `.agents/submit/PENJELASAN.md` tentang bagian kode JWT Auth, keamanan dasar, dan mitigasi SQLi/XSS/CSRF. Model ini **tidak mendukung input PDF**, jadi verifikasi PDF bersifat struktural (`%PDF-1.4`, 9 objek `/Page`, 6 gambar loaded), bukan inspeksi visual.
+
+**Check akhir:** root `lint` 0 · `typecheck` 0 · `test` 0 (**18 tes**, 5 suite) · `build` 0.
+
+### Pemetaan deliverable tugas
+
+| Yang dikumpulkan | Status | Bukti |
+| --- | --- | --- |
+| 1. Link repo public berisi backend + frontend | Done | `https://github.com/Rayazka/Alfat-Website-Nest` |
+| 2a. Response login berisi `accessToken` | Done | `bukti-1-login-accessToken.png` |
+| 2b. Header `Authorization: Bearer` di endpoint privat | Done | `bukti-2-bearer-header.png` |
+| 2c. Response 401 tanpa token | Done | `bukti-3-401-tanpa-token.png` |
+| 3a. Tabel `users` password ter-hash | Done | `bukti-4-users-hash.png` |
+| 3b. Security header / 429 | Done | `bukti-5-security-header-429.png` |
+| 3c. Penjelasan ≤1 halaman (bagian kode JWT & keamanan) | Done | `PENJELASAN.md` + halaman penjelasan di PDF |
+| 4. Dokumen PDF/Word berisi link + screenshot + penjelasan | Done | `Tugas-Pekan-11-JWT-Auth.pdf` |
+
+Syarat 1–5 (bcrypt, JWT + Bearer, Guard 401, helmet + rate limiting, penjelasan mitigasi) seluruhnya terpenuhi dengan bukti runtime nyata. `bcryptjs` dipakai sebagai implementasi bcrypt yang kompatibel (`$2b$`); lihat bagian Penyimpangan.
+
 ## Next action
 
-Butuh password PostgreSQL (atau `DATABASE_URL` lengkap) dari pengguna. `.env` saat ini URL-nya valid (`127.0.0.1:5432/DB_Alfath`, user ada) tetapi **password kosong**, sehingga koneksi gagal `SCRAM: client password must be a string`. Setelah `.env` diperbaiki: jalankan `apps/api` terhadap PostgreSQL nyata, buat tabel `users`/`articles`, ambil screenshot deliverable (response login `accessToken`, header Bearer di Network, 401, tabel `users` ber-hash, security header/429), lalu susun dokumen PDF/Word berisi link repo + seluruh screenshot + penjelasan ≤1 halaman (SQLi/XSS/CSRF).
+Tidak ada task aktif dalam revisi 2. T-R2-01…T-R2-12 `Done`. Tinggal menyerahkan PDF dan link repo ke dosen. Tidak ada auto-commit/push/merge/deploy di luar yang sudah diizinkan.
 

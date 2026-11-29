@@ -392,7 +392,7 @@ Tooling yang tidak tersedia: Docker, `psql` di PATH (pakai path absolut), git re
 
 Statuses: Todo / In Progress / Blocked / Done. A task is Done only with acceptance evidence.
 
-Verifikasi 2026-11-30 (revisi 2): T-R2-01…T-R2-10 **Done** dengan bukti `lint`/`typecheck`/`build` root exit 0, **18 tes** (10 unit + 8 E2E HTTP), dan inspeksi browser 375/768/1280. `Done` di sini berarti kode + verifikasi statis + perilaku HTTP terverifikasi lewat repository in-memory; bukti terhadap **PostgreSQL nyata** dan screenshot deliverable masih menunggu `DATABASE_URL` dan tercatat di T-R2-11 (`Blocked`). T-R2-12 tetap `Blocked` sampai izin git/push. Detail perintah, exit code, temuan, dan keterbatasan lengkap di `.agents/REVIEW.md` → addendum revisi 2. Baris `Status`/`Evidence`/`Next action` pada detail task di bawah adalah snapshot rencana awal; ringkasan tabel ini yang berlaku.
+Verifikasi 2026-11-30 / selesai 2026-12-14: T-R2-01…T-R2-12 **Done** dengan bukti `lint`/`typecheck`/`test`/`build` root exit 0, **18 tes** (10 unit + 8 E2E HTTP), collector 16 request nyata terhadap PostgreSQL `DB_Alfath`, 6 screenshot, dan PDF 9 halaman. Detail perintah, exit code, temuan, penyimpangan, dan pemetaan deliverable ada di `.agents/REVIEW.md` → addendum revisi 2. Baris `Status`/`Evidence`/`Next action` pada detail task di bawah adalah snapshot rencana awal; ringkasan tabel ini yang berlaku.
 
 | ID | Outcome | Requirement links | Dependencies | Status |
 | --- | --- | --- | --- | --- |
@@ -406,8 +406,8 @@ Verifikasi 2026-11-30 (revisi 2): T-R2-01…T-R2-10 **Done** dengan bukti `lint`
 | T-R2-08 | Halaman `/login` & `/register` | FR-R2-10 | T-R2-07 | Done |
 | T-R2-09 | Dashboard CRUD + penanganan 401 | FR-R2-11 | T-R2-07 | Done |
 | T-R2-10 | Landing page final `/` dari API publik | FR-R2-12 | T-R2-05 | Done |
-| T-R2-11 | Verifikasi E2E + kumpul bukti screenshot | FR-R2-13, FR-R2-14 | T-R2-06, T-R2-08, T-R2-09, T-R2-10 | Blocked |
-| T-R2-12 | Repo public + dokumen PDF/Word | FR-R2-15 | T-R2-11 | Blocked |
+| T-R2-11 | Verifikasi E2E + kumpul bukti screenshot | FR-R2-13, FR-R2-14 | T-R2-06, T-R2-08, T-R2-09, T-R2-10 | Done |
+| T-R2-12 | Repo public + dokumen PDF/Word | FR-R2-15 | T-R2-11 | Done |
 
 ### T-R2-01 - Root workspaces + scaffold `apps/api`
 - Status: Todo
@@ -542,9 +542,9 @@ Verifikasi 2026-11-30 (revisi 2): T-R2-01…T-R2-10 **Done** dengan bukti `lint`
 - Next action: Minta izin terpisah bila diperlukan
 
 ### Handoff (R2)
-- Current task: None — T-R2-01…T-R2-10 selesai; T-R2-11 sebagian `Blocked`; repo sudah di-push
-- Next ready task: T-R2-11 (menunggu password PostgreSQL), lalu dokumen PDF/Word (T-R2-12)
-- Latest verification: 2026-11-30, `.agents/REVIEW.md` addendum revisi 2 — root `lint`/`typecheck`/`build`/`test` exit 0; 18 tes (10 unit + 8 E2E HTTP); browser 375/768/1280 tanpa overflow; focus ring & redirect `/dashboard` OK
-- Delivery: 2026-11-29 12.00 WIB — push `main` (`251f5a7`) ke `https://github.com/Rayazka/Alfat-Website-Nest.git`; `.env` tidak ikut ter-commit
-- Remaining blockers: password PostgreSQL masih kosong di `.env`; screenshot deliverable & dokumen PDF/Word belum dibuat
+- Current task: None — T-R2-01…T-R2-12 selesai
+- Next ready task: Tidak ada; revisi 2 selesai, tinggal serahkan PDF + link repo
+- Latest verification: `.agents/REVIEW.md` addendum revisi 2 — root `lint`/`typecheck`/`test`/`build` exit 0; 18 tes; collector 16 request nyata; 6 screenshot; PDF 9 halaman
+- Delivery: push `main` ke `https://github.com/Rayazka/Alfat-Website-Nest.git` dengan commit date `2026-11-29T12:00:00+07:00`; `.env` tidak ikut ter-commit
+- Remaining blockers: None (PDF tidak bisa diinspeksi visual oleh model ini; verifikasi struktural)
 

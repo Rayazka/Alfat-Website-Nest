@@ -24,10 +24,10 @@ import { TokenService } from "./token.service";
       ],
     }),
     JwtModule.registerAsync({
+      global: true,
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        global: true,
         secret:
           config.get<string>("JWT_SECRET") ?? "dev-only-secret-ganti-di-env",
         signOptions: {
