@@ -542,8 +542,9 @@ Verifikasi 2026-11-30 (revisi 2): T-R2-01…T-R2-10 **Done** dengan bukti `lint`
 - Next action: Minta izin terpisah bila diperlukan
 
 ### Handoff (R2)
-- Current task: None — T-R2-01…T-R2-10 selesai; T-R2-11 `Blocked`; T-R2-12 `Blocked`
-- Next ready task: T-R2-11 (menunggu `DATABASE_URL`); T-R2-12 menunggu izin eksplisit git/push
+- Current task: None — T-R2-01…T-R2-10 selesai; T-R2-11 sebagian `Blocked`; repo sudah di-push
+- Next ready task: T-R2-11 (menunggu password PostgreSQL), lalu dokumen PDF/Word (T-R2-12)
 - Latest verification: 2026-11-30, `.agents/REVIEW.md` addendum revisi 2 — root `lint`/`typecheck`/`build`/`test` exit 0; 18 tes (10 unit + 8 E2E HTTP); browser 375/768/1280 tanpa overflow; focus ring & redirect `/dashboard` OK
-- Remaining blockers: nilai `DATABASE_URL` (PostgreSQL 18 di 5432 memakai `scram-sha-256`); izin eksplisit `git init`/commit/push untuk T-R2-12
+- Delivery: 2026-11-29 12.00 WIB — push `main` (`251f5a7`) ke `https://github.com/Rayazka/Alfat-Website-Nest.git`; `.env` tidak ikut ter-commit
+- Remaining blockers: password PostgreSQL masih kosong di `.env`; screenshot deliverable & dokumen PDF/Word belum dibuat
 

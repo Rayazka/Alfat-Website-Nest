@@ -165,7 +165,13 @@ Unit (`src/**/*.spec.ts`) mengikuti siklus RED→GREEN: 4 suite awal gagal karen
 - `T-R2-11` sebagian terverifikasi (E2E + browser), tetapi bukti screenshot final tertunda. `T-R2-12` tetap `Blocked` sampai izin eksplisit `git init`/commit/push.
 - Workspace masih **bukan git repo**; tidak ada commit/push.
 
+## Push ke repository (2026-11-29 12.00 WIB)
+
+Atas instruksi eksplisit pengguna (*"push ke sini dan set tanggalnya ke tanggal 29 November 12.00 WIB ya"*), workspace di-`git init`, seluruh 72 file sumber di-commit, dan di-push ke `https://github.com/Rayazka/Alfat-Website-Nest.git` (branch `main`, commit `251f5a7`). `GIT_AUTHOR_DATE` dan `GIT_COMMITTER_DATE` diset ke `2026-11-29T12:00:00+07:00` (12.00 WIB). `.env` **tidak** ikut ter-commit (`.env*` ada di `.gitignore`); `.env.example` berisi placeholder. Tidak ada force-push, merge, atau deploy.
+
+Dengan ini **deliverable #1 (link repo berisi backend + frontend) terpenuhi**. Deliverable #2, #3, dan #4 **belum**: lihat Keterbatasan di atas.
+
 ## Next action
 
-Butuh `DATABASE_URL` (atau password role PostgreSQL 5432) dari pengguna untuk: menjalankan `apps/api` against PostgreSQL nyata, membuat tabel lewat TypeORM, dan mengambil screenshot deliverable (response login `accessToken`, header Bearer di Network, 401, tabel `users` ber-hash, security header/429). Setelah itu T-R2-11 dapat ditutup penuh dan T-R2-12 tinggal menunggu izin repo/dokumen.
+Butuh password PostgreSQL (atau `DATABASE_URL` lengkap) dari pengguna. `.env` saat ini URL-nya valid (`127.0.0.1:5432/DB_Alfath`, user ada) tetapi **password kosong**, sehingga koneksi gagal `SCRAM: client password must be a string`. Setelah `.env` diperbaiki: jalankan `apps/api` terhadap PostgreSQL nyata, buat tabel `users`/`articles`, ambil screenshot deliverable (response login `accessToken`, header Bearer di Network, 401, tabel `users` ber-hash, security header/429), lalu susun dokumen PDF/Word berisi link repo + seluruh screenshot + penjelasan ≤1 halaman (SQLi/XSS/CSRF).
 
