@@ -1,5 +1,5 @@
 export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+  process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "development" ? "http://localhost:3001" : "");
 
 export type Article = {
   id: string;
@@ -22,6 +22,14 @@ export type ArticleInput = {
   isi: string;
   gambar?: string;
   dipublikasikan?: boolean;
+};
+
+export type AiDraft = {
+  judul: string;
+  kategori: string;
+  tanggal: string;
+  isi: string;
+  dipublikasikan: false;
 };
 
 type RequestOptions = RequestInit & { token?: string };
@@ -73,6 +81,13 @@ export const api = {
     request<{ sub: string; email: string }>("/auth/me", { token }),
 
   articles: () => request<Article[]>("/articles"),
+
+  aiDraft: (token: string, note: string) =>
+    request<AiDraft>("/ai/article-draft", {
+      method: "POST",
+      token,
+      body: JSON.stringify({ note }),
+    }),
 
   article: (id: string) => request<Article>(`/articles/${id}`),
 

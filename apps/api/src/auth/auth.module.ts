@@ -28,8 +28,7 @@ import { TokenService } from "./token.service";
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret:
-          config.get<string>("JWT_SECRET") ?? "dev-only-secret-ganti-di-env",
+        secret: config.getOrThrow<string>("JWT_SECRET"),
         signOptions: {
           expiresIn: Number(config.get("JWT_EXPIRES_IN") ?? 3600),
         },
