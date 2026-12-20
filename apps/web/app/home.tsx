@@ -124,26 +124,6 @@ function Header() {
   );
 }
 
-function Seal() {
-  return (
-    <svg className={styles.seal} aria-hidden="true" viewBox="0 0 120 120">
-      <defs>
-        <path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0" />
-      </defs>
-      <circle cx="60" cy="60" r="59" fill="var(--s-surface-subtle)" />
-      <circle cx="60" cy="60" r="54.5" stroke="currentColor" strokeWidth=".8" fill="none" />
-      <text fill="currentColor" fontSize="9.5" fontWeight="750" letterSpacing="1.55">
-        <textPath href="#ring" textLength="270">LDK AL-FATH • TELKOM UNIVERSITY • </textPath>
-      </text>
-      <g fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round">
-        {Array.from({ length: 8 }, (_, i) => (
-          <path key={i} transform={`rotate(${i * 45} 60 60)`} d="M60 26 71 49 60 54 49 49Z" />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
 function Gallery() {
   const [index, setIndex] = useState(0);
   const startX = useRef<number | null>(null);
@@ -198,7 +178,6 @@ function Gallery() {
           </button>
         </div>
       </div>
-      <Seal />
     </div>
   );
 }

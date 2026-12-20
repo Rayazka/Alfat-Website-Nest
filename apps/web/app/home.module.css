@@ -259,19 +259,6 @@
   transform: scale(1.04);
 }
 
-.seal {
-  position: absolute;
-  width: 18%;
-  left: 0;
-  top: 64%;
-  translate: -50% -50%;
-  rotate: -12deg;
-  color: var(--s-brand);
-  transition: rotate .65s var(--p-ease);
-}
-
-.gallery:hover .seal { rotate: 0deg; }
-
 .controls {
   position: absolute;
   inset: auto 0 0;
@@ -507,7 +494,6 @@
   .primary { min-height: 3.1rem; }
   .actions { gap: 1rem; }
   .gallery { aspect-ratio: 1.04; }
-  .seal { width: 19%; }
   .lead { width: 88%; }
 }
 
@@ -537,7 +523,6 @@
   .lead { width: 100%; max-width: 32em; }
   .actions { column-gap: 1.35rem; }
   .gallery { aspect-ratio: 1.22; }
-  .seal { top: 0; left: 86%; width: 21%; }
   .frame { border-radius: var(--p-radius-md); }
   .controls { gap: .45rem; }
   .counter { gap: .6rem; }
