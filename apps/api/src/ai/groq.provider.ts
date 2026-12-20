@@ -1,4 +1,5 @@
 import {
+  Inject,
   BadGatewayException,
   Injectable,
   Logger,
@@ -29,7 +30,7 @@ type GroqResponse = {
 export class GroqProvider {
   private readonly logger = new Logger(GroqProvider.name);
 
-  constructor(private readonly config: ConfigService) {}
+  constructor(@Inject(ConfigService) private readonly config: ConfigService) {}
 
   async generateDraft(note: string): Promise<unknown> {
     const key = this.config.get<string>("GROQ_API_KEY");

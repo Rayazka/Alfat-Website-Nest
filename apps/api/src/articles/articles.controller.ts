@@ -1,5 +1,6 @@
+import { ValidatedBody } from "../common/validated-body";
 import {
-  Body,
+  Inject,
   Controller,
   Delete,
   Get,
@@ -16,7 +17,7 @@ import { UpdateArticleDto } from "./dto/update-article.dto";
 
 @Controller("articles")
 export class ArticlesController {
-  constructor(private readonly articles: ArticlesService) {}
+  constructor(@Inject(ArticlesService) private readonly articles: ArticlesService) {}
 
   @Get()
   findAll() {
@@ -34,13 +35,13 @@ export class ArticlesController {
 
   @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() dto: CreateArticleDto) {
+  create(@ValidatedBody(CreateArticleDto) dto: CreateArticleDto) {
     return this.articles.create(dto);
   }
 
   @UseGuards(JwtAuthGuard)
   @Patch(":id")
-  async update(@Param("id") id: string, @Body() dto: UpdateArticleDto) {
+  async update(@Param("id") id: string, @ValidatedBody(UpdateArticleDto) dto: UpdateArticleDto) {
     const updated = await this.articles.update(id, dto);
     if (!updated) {
       throw new NotFoundException("Artikel tidak ditemukan");

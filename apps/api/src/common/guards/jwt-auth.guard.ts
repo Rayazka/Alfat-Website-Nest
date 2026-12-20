@@ -1,4 +1,5 @@
 import {
+  Inject,
   CanActivate,
   ExecutionContext,
   Injectable,
@@ -12,7 +13,7 @@ type RequestWithUser = Request & { user?: TokenPayload };
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
-  constructor(private readonly jwt: JwtService) {}
+  constructor(@Inject(JwtService) private readonly jwt: JwtService) {}
 
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<RequestWithUser>();

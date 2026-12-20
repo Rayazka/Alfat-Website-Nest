@@ -1,5 +1,6 @@
+import { ValidatedBody } from "../common/validated-body";
 import {
-  Body,
+  Inject,
   Controller,
   HttpCode,
   HttpStatus,
@@ -14,12 +15,12 @@ import { normalize } from "./normalize";
 
 @Controller("ai")
 export class AiController {
-  constructor(private readonly provider: GroqProvider) {}
+  constructor(@Inject(GroqProvider) private readonly provider: GroqProvider) {}
 
   @UseGuards(JwtAuthGuard, ThrottlerGuard)
   @HttpCode(HttpStatus.OK)
   @Post("article-draft")
-  async draft(@Body() dto: AiDraftDto) {
+  async draft(@ValidatedBody(AiDraftDto) dto: AiDraftDto) {
     const raw = await this.provider.generateDraft(dto.note);
     const today = new Date().toISOString().slice(0, 10);
     return normalize(raw, dto.note, today);

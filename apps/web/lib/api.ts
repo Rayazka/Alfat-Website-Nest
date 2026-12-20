@@ -1,6 +1,3 @@
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "development" ? "http://localhost:3001" : "");
-
 export type Article = {
   id: string;
   judul: string;
@@ -47,7 +44,7 @@ async function request<T>(
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_URL}${path}`, { ...init, headers });
+  const response = await fetch(`/api${path}`, { ...init, headers });
 
   if (!response.ok) {
     let message = `HTTP ${response.status}`;

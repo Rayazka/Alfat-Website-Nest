@@ -1,4 +1,5 @@
 import {
+  Inject,
   ConflictException,
   Injectable,
   UnauthorizedException,
@@ -14,8 +15,8 @@ export class AuthService {
   constructor(
     @InjectRepository(User)
     private readonly users: Repository<User>,
-    private readonly passwords: PasswordService,
-    private readonly tokens: TokenService,
+    @Inject(PasswordService) private readonly passwords: PasswordService,
+    @Inject(TokenService) private readonly tokens: TokenService,
   ) {}
 
   async register(email: string, password: string, name?: string) {

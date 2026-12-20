@@ -1,5 +1,6 @@
+import { ValidatedBody } from "../common/validated-body";
 import {
-  Body,
+  Inject,
   Controller,
   Get,
   HttpCode,
@@ -18,17 +19,17 @@ import { RegisterDto } from "./dto/register.dto";
 
 @Controller("auth")
 export class AuthController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(@Inject(AuthService) private readonly auth: AuthService) {}
 
   @Post("register")
-  register(@Body() dto: RegisterDto) {
+  register(@ValidatedBody(RegisterDto) dto: RegisterDto) {
     return this.auth.register(dto.email, dto.password, dto.name);
   }
 
   @UseGuards(ThrottlerGuard)
   @HttpCode(HttpStatus.OK)
   @Post("login")
-  login(@Body() dto: LoginDto) {
+  login(@ValidatedBody(LoginDto) dto: LoginDto) {
     return this.auth.login(dto.email, dto.password);
   }
 

@@ -1,4 +1,4 @@
-import { ValidationPipe, type INestApplication } from "@nestjs/common";
+import { type INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 import { JwtService } from "@nestjs/jwt";
@@ -28,18 +28,12 @@ describe("POST /ai/article-draft", () => {
       .compile();
 
     app = moduleRef.createNestApplication();
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-      }),
-    );
+    app.setGlobalPrefix("api");
     await app.listen(0);
     const address = app.getHttpServer().address();
     const port =
       typeof address === "object" && address !== null ? address.port : 0;
-    base = `http://127.0.0.1:${port}`;
+    base = `http://127.0.0.1:${port}/api`;
     token = app.get(JwtService).sign({
       sub: "u1",
       email: "admin@alfath.id",
