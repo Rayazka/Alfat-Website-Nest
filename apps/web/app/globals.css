@@ -8,14 +8,14 @@
   --p-maroon-400: #D2645C;
   --p-maroon-500: #C81E2B;
   --p-maroon-600: #A31621;
-  --p-maroon-700: #9B1C1C;
+  --p-maroon-700: #ae1825;
   --p-maroon-800: #7F1D1D;
   --p-maroon-900: #6A0F16;
-  --p-ink-900: #1F1B1B;
+  --p-ink-900: #241f1e;
   --p-ink-700: #4A4A4A;
   --p-ink-500: #6B6560;
-  --p-line: #E8E0D8;
-  --p-cream: #F6F4F0;
+  --p-line: #dedbd2;
+  --p-cream: #faf9f5;
   --p-white: #FFFFFF;
   --p-footer: #111827;
 
@@ -39,7 +39,7 @@
   --p-radius-full: 9999px;
 
   --p-shadow-1: 0 1px 2px rgba(106, 15, 22, 0.06);
-  --p-shadow-2: 0 4px 16px rgba(106, 15, 22, 0.10);
+  --p-shadow-2: 0 2px 4px rgba(42, 28, 20, 0.035);
   --p-shadow-3: 0 10px 28px rgba(163, 22, 33, 0.18);
 
   --p-duration-1: 150ms;
@@ -181,3 +181,147 @@
     transition-duration: 0.01ms !important;
   }
 }
+.journal-head {
+  border-bottom: 1px solid var(--s-line);
+  background: var(--s-surface-subtle);
+  font-size: .84rem;
+  font-weight: 650;
+}
+.journal-head > div {
+  margin-inline: auto;
+  max-width: 1320px;
+  padding: 1.25rem clamp(1rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.journal-head a:hover { color: var(--s-brand); }
+.journal-logo { display: inline-flex; align-items: center; gap: .45rem; }
+.journal-logo span {
+  font: 800 1.25rem/1 var(--p-font-sans), sans-serif;
+  letter-spacing: -.045em;
+}
+.journal-logo small {
+  display: block;
+  font: 600 .72rem/1.15 var(--p-font-sans), sans-serif;
+  letter-spacing: .015em;
+  margin-top: 5px;
+}
+.journal-logo img { height: 44px; margin-left: -.8rem; }
+.access-page {
+  display: grid;
+  min-height: 100svh;
+  background: var(--s-surface-subtle);
+}
+.access-panel { display: flex; flex-direction: column; }
+.access-panel .journal-head { border: 0; }
+.access-inner {
+  width: min(calc(100% - 3rem), 430px);
+  margin: auto;
+  padding: 3rem 0 6rem;
+}
+.journal-label {
+  font-weight: 750;
+  text-transform: uppercase;
+  color: var(--s-brand);
+  font-size: .7rem;
+  letter-spacing: .17em;
+}
+.journal-label::before { content: ""; display: inline-block; width: 28px; height: 2px; margin: 0 .85rem .22rem 0; background: currentColor; }
+.access-inner h1, .journal-editor h1, .journal-desk h1, .journal-read h1 {
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+  letter-spacing: -.055em;
+  font-weight: 550;
+  margin: .65rem 0;
+}
+.access-inner h1 { font-size: clamp(2.1rem, 4.3vw, 3.25rem); }
+.access-inner em { color: var(--s-brand); }
+.access-note { color: var(--s-muted); font-size: .94rem; margin: 0 0 2.25rem; }
+.access-inner input { min-height: 50px; padding-inline: 1rem; }
+.access-inner button { margin-top: .75rem; border-radius: 99px; }
+.access-inner a { font-weight: 700; }
+.access-photo {
+  display: none;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #46131c;
+}
+.access-photo img { object-fit: cover; z-index: -2; }
+.access-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%,rgba(29,8,7,.85));
+  z-index: -1;
+}
+.access-photo > div { padding: clamp(2rem, 5vw, 6rem); }
+.access-photo h2 { font-size: clamp(3rem, 5.5vw, 6.5rem); line-height: 1; font-weight: 480; letter-spacing: -.05em; max-width: 9em; }
+.access-photo p { margin-bottom: 1.5rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; }
+.journal-desk, .journal-editor { padding-block: clamp(2rem, 5vw, 5rem); }
+.journal-desk .border-dashed {
+  padding-block: clamp(3rem,7vw,7rem);
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-block: 1px solid var(--s-line);
+}
+.journal-desk .border-dashed h3 { font-size: 1.65rem; font-weight: 550; }
+.journal-desk .border-dashed [aria-hidden] { display: none; }
+.journal-editor .rounded-card { padding: clamp(1.15rem, 2.4vw, 2rem); border-radius: .7rem; }
+.journal-editor .assist { background: #f4ece4; border-color: transparent; }
+.journal-editor .assist button { border-color: var(--s-brand); }
+.journal-editor button { border-radius: 99px; min-height: 44px; padding-inline: 1.4rem; }
+.journal-editor textarea { resize: vertical; line-height: 1.7; }
+.journal-editor #article-judul { font: 520 1.32rem/1.3 var(--p-font-display), Georgia, serif; }
+.journal-read { padding-bottom: 4rem; overflow-wrap: anywhere; }
+.journal-read h1 { font-size: clamp(2.45rem, 5vw, 4.3rem); line-height: 1.05; margin-block: 1rem 1.5rem; }
+.prose-body {
+  margin: 2.5rem 0;
+  border-block: 1px solid var(--s-line);
+  padding-block: 2rem;
+  font: 400 clamp(1.15rem, 1.6vw, 1.35rem)/1.85 Georgia, serif;
+  white-space: pre-line;
+}
+.prose-body::first-letter { font: 550 3.5em/.85 var(--p-font-display), Georgia, serif; color: var(--s-brand); float: left; padding: .085em .1em 0 0; }
+@media (min-width: 900px) {
+  .access-page { grid-template-columns: 1fr 1fr; }
+  .access-photo { display: flex; align-items: end; }
+  .journal-editor .compose {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .58fr);
+    gap: 1.75rem;
+    max-width: 1240px;
+    align-items: start;
+  }
+  .compose > .editor-title { grid-column: 1/-1; }
+  .compose > .assist { grid-column: 2; grid-row: 2; position: sticky; top: 1rem; }
+  .compose > .manuscript { grid-column: 1; grid-row: 2; }
+  .compose .rounded-card { margin-top: 0; }
+  .journal-editor form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3rem; }
+  .journal-editor form > * { grid-column: 1/-1; }
+  .journal-editor form > :has(#article-kategori), .journal-editor form > :has(#article-tanggal) { grid-column: auto; }
+}
+@media (max-width: 450px) {
+  .journal-logo img { height: 35px; }
+  .journal-logo span { font-size: 1.1rem; }
+  .journal-logo small { font-size: .63rem; }
+  .journal-head { font-size: .76rem; }
+}
+.desk-tools,.desk-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--s-line);
+}
+.desk-tools h2 { font: 720 .92rem var(--p-font-sans), sans-serif; }
+.desk-tools span { color: var(--s-brand); }
+.desk-tools input { width: min(20rem,100%); border: 1px solid var(--s-line); background: white; border-radius: 2rem; padding: .65rem 1rem; font-size: .88rem; }
+.desk-entry > div:first-child { flex: 1 1 20rem; min-width: 0; }
+.desk-entry h3 { font-size: clamp(1.3rem,2.5vw,1.8rem); margin-top: .75rem; font-weight: 560; overflow-wrap: anywhere; }
+.desk-entry h3 a { color: var(--s-ink); text-decoration: none; }
+.desk-entry h3 a:hover { color: var(--s-brand); }

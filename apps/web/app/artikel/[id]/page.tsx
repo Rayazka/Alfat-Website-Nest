@@ -2,20 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Logo } from "@/components/brand/Logo";
+import { Masthead } from "@/components/Journal";
 import { Badge, Card } from "@/components/ui/display";
 import { Alert, EmptyState, Skeleton } from "@/components/ui/feedback";
 import { Container } from "@/components/ui/layout";
-import { Navbar, type NavItem } from "@/components/ui/navigation";
 import { Eyebrow, Heading, Link, Text } from "@/components/ui/typography";
 import { api, type ApiError, type Article } from "@/lib/api";
-
-const navItems: NavItem[] = [
-  { label: "Beranda", href: "/" },
-  { label: "Profil", href: "/#profil" },
-  { label: "Artikel", href: "/#artikel" },
-  { label: "Dashboard", href: "/dashboard" },
-];
 
 export default function ArticleDetailPage() {
   const params = useParams<{ id: string }>();
@@ -40,17 +32,8 @@ export default function ArticleDetailPage() {
   }, [load]);
 
   return (
-    <div className="min-h-screen bg-surface">
-      <Navbar
-        items={navItems}
-        brand={<Logo className="h-9" />}
-        action={
-          <Link href="/login" className="text-sm font-semibold text-brand">
-            Login
-          </Link>
-        }
-      />
-
+    <div className="min-h-screen bg-surface-subtle">
+      <Masthead />
       <Container className="py-12">
         {state === "loading" ? (
           <Card className="flex max-w-3xl flex-col gap-4 p-8">
@@ -63,35 +46,27 @@ export default function ArticleDetailPage() {
         ) : null}
 
         {state === "error" ? (
-          <Alert
-            tone="danger"
-            title="Artikel tidak dapat dimuat"
-            description={message ?? ""}
-          />
+          <Alert tone="danger" title="Artikel tidak dapat dimuat" description={message ?? ""} />
         ) : null}
 
-        {state === "ready" && !article ? (
-          <EmptyState title="Artikel tidak ditemukan" />
-        ) : null}
+        {state === "ready" && !article ? <EmptyState title="Artikel tidak ditemukan" /> : null}
 
         {state === "ready" && article ? (
-          <article className="max-w-3xl">
-            <Link href="/#artikel" className="text-sm font-semibold text-brand">
-              ← Kembali ke Artikel
-            </Link>
+          <article className="journal-read mx-auto max-w-3xl">
             <Eyebrow className="mt-6 block">{article.kategori}</Eyebrow>
             <Heading level={1} className="mt-2">
               {article.judul}
             </Heading>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <Badge tone={article.dipublikasikan ? "success" : "warning"}>
-                {article.dipublikasikan ? "Terbit" : "Draft"}
+                {article.dipublikasikan ? "Terbit" : "Draf"}
               </Badge>
-              <Text size="sm" tone="muted">{article.tanggal}</Text>
+              <Text size="sm" tone="muted">
+                {article.tanggal}
+              </Text>
             </div>
-            <Card className="mt-8 p-6 sm:p-8">
-              <Text className="whitespace-pre-line">{article.isi}</Text>
-            </Card>
+            <div className="prose-body">{article.isi}</div>
+            <Link href="/#artikel">← Kembali ke artikel</Link>
           </article>
         ) : null}
       </Container>

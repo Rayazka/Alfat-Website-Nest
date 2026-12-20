@@ -4,6 +4,7 @@ import "./globals.css";
 
 const display = Fraunces({
   variable: "--p-font-display",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -22,8 +23,9 @@ const arabic = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "LDK Al-Fath Telkom University — Design System",
-  description: "Pondasi design system LDK Al-Fath Telkom University.",
+  title: "LDK Al-Fath | Telkom University",
+  description: "Kenali LDK Al-Fath Telkom University, kegiatan mahasiswa Muslim, kajian, dan tulisan dari kampus.",
+  icons: { icon: "/assets/logo-alfath-merah.png" },
 };
 
 export default function RootLayout({

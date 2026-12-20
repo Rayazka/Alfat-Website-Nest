@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { Masthead } from "@/components/Journal";
 import { ArticleForm } from "@/components/ArticleForm";
 import { Card } from "@/components/ui/display";
 import { Alert, Skeleton } from "@/components/ui/feedback";
@@ -44,45 +45,47 @@ export default function EditArticlePage() {
   }
 
   return (
-    <main className="min-h-screen bg-surface-subtle py-10">
-      <Container className="max-w-2xl">
-        <Link href="/dashboard" className="text-sm font-semibold text-brand">
-          ← Kembali ke Dashboard
-        </Link>
-        <Eyebrow className="mt-6 block">Ubah Artikel</Eyebrow>
-        <Heading level={2} className="mt-1">
-          Edit Artikel
-        </Heading>
+    <div className="min-h-screen bg-surface-subtle">
+      <Masthead>
+        <Link href="/dashboard">← Dashboard</Link>
+      </Masthead>
+      <main className="journal-editor">
+        <Container className="max-w-5xl">
+          <Eyebrow>Redaksi Al-Fath</Eyebrow>
+          <Heading level={1} className="mt-1">
+            Sunting artikel
+          </Heading>
 
-        <Card className="mt-6 p-6">
-          {state === "loading" ? (
-            <div className="flex flex-col gap-3">
-              <Skeleton className="h-5 w-1/3" />
-              <Skeleton className="h-12 w-full" />
-              <Skeleton className="h-12 w-full" />
-            </div>
-          ) : null}
+          <Card className="mt-6 p-6">
+            {state === "loading" ? (
+              <div className="flex flex-col gap-3">
+                <Skeleton className="h-5 w-1/3" />
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
+              </div>
+            ) : null}
 
-          {state === "error" ? (
-            <Alert tone="danger" title="Gagal memuat" description={message ?? ""} />
-          ) : null}
+            {state === "error" ? (
+              <Alert tone="danger" title="Gagal memuat" description={message ?? ""} />
+            ) : null}
 
-          {state === "ready" && article ? (
-            <ArticleForm
-              initial={{
-                judul: article.judul,
-                kategori: article.kategori,
-                tanggal: article.tanggal,
-                isi: article.isi,
-                gambar: article.gambar ?? "",
-                dipublikasikan: article.dipublikasikan,
-              }}
-              submitLabel="Simpan Perubahan"
-              onSubmit={handleSubmit}
-            />
-          ) : null}
-        </Card>
-      </Container>
-    </main>
+            {state === "ready" && article ? (
+              <ArticleForm
+                initial={{
+                  judul: article.judul,
+                  kategori: article.kategori,
+                  tanggal: article.tanggal,
+                  isi: article.isi,
+                  gambar: article.gambar ?? "",
+                  dipublikasikan: article.dipublikasikan,
+                }}
+                submitLabel="Simpan Perubahan"
+                onSubmit={handleSubmit}
+              />
+            ) : null}
+          </Card>
+        </Container>
+      </main>
+    </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Masthead } from "@/components/Journal";
 import { ArticleForm } from "@/components/ArticleForm";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/display";
@@ -61,63 +62,67 @@ export default function NewArticlePage() {
     : undefined;
 
   return (
-    <main className="min-h-screen bg-surface-subtle py-10">
-      <Container className="max-w-2xl">
-        <Link href="/dashboard" className="text-sm font-semibold text-brand">
-          ← Kembali ke Dashboard
-        </Link>
-        <Eyebrow className="mt-6 block">Artikel Baru</Eyebrow>
-        <Heading level={2} className="mt-1">
-          Tambah Artikel
-        </Heading>
-
-        <Card className="mt-6 flex flex-col gap-4 p-6">
-          <div>
-            <Eyebrow>Bantuan AI (opsional)</Eyebrow>
-            <Text size="sm" tone="muted" className="mt-1">
-              Tulis catatan kegiatan sebebasnya. AI hanya mengisi draf, tidak
-              menyimpan apa pun.
-            </Text>
+    <div className="min-h-screen bg-surface-subtle">
+      <Masthead>
+        <Link href="/dashboard">← Dashboard</Link>
+      </Masthead>
+      <main className="journal-editor">
+        <Container className="compose">
+          <div className="editor-title">
+            <Eyebrow>Redaksi Al-Fath</Eyebrow>
+            <Heading level={1} className="mt-1">
+              Tulis artikel
+            </Heading>
           </div>
 
-          <Textarea
-            id="ai-note"
-            label="Catatan kegiatan"
-            rows={4}
-            placeholder="Contoh: Kajian rutin Jumat di Masjid Syamsul Ulum, tema kepemimpinan Islam, 40 mahasiswa hadir"
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-          />
+          <Card className="assist mt-6 flex flex-col gap-4 p-6">
+            <div>
+              <Eyebrow>Asisten penulisan AI</Eyebrow>
+              <Text size="sm" tone="muted" className="mt-1">
+                Masukkan catatan kegiatan untuk mengisi formulir di bawah. Periksa draf sebelum
+                menyimpannya.
+              </Text>
+            </div>
 
-          {error ? (
-            <Alert tone="danger" title="Draf AI gagal dibuat" description={error} />
-          ) : null}
+            <Textarea
+              id="ai-note"
+              label="Catatan kegiatan"
+              rows={4}
+              placeholder="Contoh: Kajian rutin Jumat di Masjid Syamsul Ulum, tema kepemimpinan Islam, 40 mahasiswa hadir"
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+            />
 
-          <div>
-            <Button variant="secondary" loading={loading} onClick={handleGenerate}>
-              Buat Draf AI
-            </Button>
+            {error ? <Alert tone="danger" title="Draf AI gagal dibuat" description={error} /> : null}
+
+            <div>
+              <Button variant="secondary" loading={loading} onClick={handleGenerate}>
+                Buat Draf AI
+              </Button>
+            </div>
+          </Card>
+
+          <div className="manuscript">
+            {draft ? (
+              <Alert
+                tone="info"
+                title="Draf AI — belum tersimpan"
+                description="Tinjau isi artikel, lalu pilih Simpan Artikel saat sudah siap."
+                className="mt-6 mb-4 lg:mt-0"
+              />
+            ) : null}
+
+            <Card className="mt-6 p-6">
+              <ArticleForm
+                key={draftKey}
+                initial={initial}
+                submitLabel="Simpan Artikel"
+                onSubmit={handleSubmit}
+              />
+            </Card>
           </div>
-        </Card>
-
-        {draft ? (
-          <Alert
-            tone="info"
-            title="Draf AI — belum tersimpan"
-            description="Periksa dan ubah isi di bawah, lalu klik Simpan Artikel secara sadar. Tidak ada data yang masuk database sebelum itu."
-            className="mt-6"
-          />
-        ) : null}
-
-        <Card className="mt-6 p-6">
-          <ArticleForm
-            key={draftKey}
-            initial={initial}
-            submitLabel="Simpan Artikel"
-            onSubmit={handleSubmit}
-          />
-        </Card>
-      </Container>
-    </main>
+        </Container>
+      </main>
+    </div>
   );
 }

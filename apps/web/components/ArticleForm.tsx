@@ -57,7 +57,7 @@ export function ArticleForm({
       <Input
         id="article-judul"
         label="Judul Artikel"
-        placeholder="Contoh: Kajian Rutin Pekanan Mahasiswa"
+        placeholder="Judul tulisanmu"
         value={judul}
         onChange={(event) => setJudul(event.target.value)}
       />

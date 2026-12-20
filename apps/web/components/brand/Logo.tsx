@@ -24,8 +24,8 @@ export function Logo({
   className,
 }: LogoProps) {
   const src = withTagline ? sources[variant].tagline : sources[variant].plain;
-  const width = withTagline ? 200 : 44;
-  const height = withTagline ? 242 : 44;
+  const width = withTagline ? 200 : variant === "merah" ? 140 : 132;
+  const height = withTagline ? 212 : variant === "merah" ? 98 : 140;
 
   return (
     <Image
@@ -33,7 +33,7 @@ export function Logo({
       alt="Logo LDK Al-Fath Telkom University"
       width={width}
       height={height}
-      priority
+      preload
       className={cn("h-auto w-auto object-contain", className)}
     />
   );

@@ -6,8 +6,8 @@ import { Button, IconButton } from "@/components/ui/button";
 import { Badge, Card } from "@/components/ui/display";
 import { Alert, EmptyState, Skeleton } from "@/components/ui/feedback";
 import { Container } from "@/components/ui/layout";
-import { Topbar } from "@/components/ui/navigation";
-import { Pagination, Table } from "@/components/ui/table";
+import { Masthead } from "@/components/Journal";
+import { Pagination } from "@/components/ui/table";
 import { Eyebrow, Heading, Link, Text } from "@/components/ui/typography";
 import { api, type ApiError, type Article } from "@/lib/api";
 import { clearToken, getToken } from "@/lib/auth";
@@ -20,6 +20,7 @@ export default function DashboardPage() {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [message, setMessage] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
   const load = useCallback(
@@ -74,39 +75,38 @@ export default function DashboardPage() {
     router.push("/login");
   }
 
-  const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
-  const visible = articles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const filtered = articles.filter(({ judul, kategori }) =>
+    [judul, kategori].some((value) => value.toLowerCase().includes(search.trim().toLowerCase())),
+  );
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const current = Math.min(totalPages, page);
+  const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   return (
     <div className="min-h-screen bg-surface-subtle">
-      <Topbar
-        title="Dashboard Admin"
-        trailing={
-          <div className="flex items-center gap-3">
-            <Text size="xs" tone="muted" className="hidden sm:block">
-              {email}
-            </Text>
-            <Button size="sm" variant="secondary" onClick={handleLogout}>
-              Keluar
-            </Button>
-          </div>
-        }
-      />
+      <Masthead>
+        <Text size="xs" tone="muted" className="hidden sm:block">
+          {email}
+        </Text>
+        <Button size="sm" variant="secondary" onClick={handleLogout}>
+          Keluar
+        </Button>
+      </Masthead>
 
-      <Container className="py-10">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <Container className="journal-desk py-10">
+        <div className="mb-9 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <Eyebrow>Kelola Konten</Eyebrow>
-            <Heading level={2} className="mt-1">
-              Data Artikel
+            <Eyebrow>Redaksi Al-Fath</Eyebrow>
+            <Heading level={1} className="mt-1">
+              Meja redaksi
             </Heading>
             <Text size="sm" tone="muted">
-              Tambah, ubah, dan hapus artikel LDK Al-Fath.
+              Kelola tulisan dan kabar kegiatan yang sudah terbit.
             </Text>
           </div>
           <Link
             href="/dashboard/articles/new"
-            className="inline-flex h-10 items-center justify-center rounded-control bg-brand px-4 text-sm font-semibold text-on-brand no-underline hover:bg-brand-strong hover:text-on-brand hover:no-underline"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-brand px-6 text-sm font-semibold text-on-brand no-underline hover:bg-brand-strong hover:text-on-brand hover:no-underline"
           >
             + Tambah Artikel
           </Link>
@@ -127,8 +127,8 @@ export default function DashboardPage() {
 
         {state === "ready" && articles.length === 0 ? (
           <EmptyState
-            title="Belum ada artikel"
-            description="Mulai dengan menambahkan artikel pertama."
+            title="Belum ada artikel terbit"
+            description="Tulis artikel pertama atau buat draf dari catatan kegiatan dengan bantuan AI."
             action={
               <Link href="/dashboard/articles/new" className="font-semibold text-brand">
                 Tambah Artikel
@@ -139,49 +139,62 @@ export default function DashboardPage() {
 
         {state === "ready" && articles.length > 0 ? (
           <>
-            <Table caption="Daftar artikel">
-              <thead className="bg-[var(--c-table-header-bg)]">
-                <tr>
-                  <th scope="col" className="px-4 py-3 text-xs font-bold text-ink">Judul</th>
-                  <th scope="col" className="px-4 py-3 text-xs font-bold text-ink">Kategori</th>
-                  <th scope="col" className="px-4 py-3 text-xs font-bold text-ink">Tanggal</th>
-                  <th scope="col" className="px-4 py-3 text-xs font-bold text-ink">Status</th>
-                  <th scope="col" className="px-4 py-3 text-xs font-bold text-ink">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visible.map((article) => (
-                  <tr key={article.id} className="border-t border-[var(--c-table-row-border)]">
-                    <td className="px-4 py-3 text-sm font-medium text-ink">{article.judul}</td>
-                    <td className="px-4 py-3"><Badge tone="strong">{article.kategori}</Badge></td>
-                    <td className="px-4 py-3 text-sm text-muted">{article.tanggal}</td>
-                    <td className="px-4 py-3">
-                      <Badge tone={article.dipublikasikan ? "success" : "warning"}>
-                        {article.dipublikasikan ? "Terbit" : "Draft"}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <Link href={`/dashboard/articles/${article.id}`} className="text-xs font-semibold text-brand">
-                          Ubah
-                        </Link>
-                        <IconButton
-                          label={`Hapus ${article.judul}`}
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => void handleDelete(article.id)}
-                        >
-                          ×
-                        </IconButton>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-            <div className="mt-5 flex justify-center">
-              <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+            <div className="desk-tools">
+              <h2>
+                Artikel terbit <span>({filtered.length})</span>
+              </h2>
+              <input
+                type="search"
+                aria-label="Cari judul atau kategori"
+                placeholder="Cari judul atau kategori"
+                value={search}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setPage(1);
+                }}
+              />
             </div>
+            <ul>
+              {visible.map((article) => (
+                <li className="desk-entry" key={article.id}>
+                  <div>
+                    <Badge tone="neutral">{article.kategori}</Badge>
+                    <time className="ml-3 text-xs text-muted">{article.tanggal}</time>
+                    <h3>
+                      <Link href={`/artikel/${article.id}`}>{article.judul}</Link>
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Link href={`/dashboard/articles/${article.id}`} className="text-sm font-semibold">
+                      Sunting
+                    </Link>
+                    <IconButton
+                      label={`Hapus ${article.judul}`}
+                      variant="ghost"
+                      onClick={() => void handleDelete(article.id)}
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+                      </svg>
+                    </IconButton>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {!visible.length && <p className="py-8">Tidak ada artikel yang cocok.</p>}
+            {totalPages > 1 && (
+              <div className="mt-6 flex justify-center">
+                <Pagination page={current} totalPages={totalPages} onPageChange={setPage} />
+              </div>
+            )}
           </>
         ) : null}
       </Container>
