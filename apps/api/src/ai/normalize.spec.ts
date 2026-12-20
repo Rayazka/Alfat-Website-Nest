@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ARTICLE_CATEGORIES } from "./article-draft.types";
-import { normalize } from "./normalize";
+import { ARTICLE_CATEGORIES } from "./article-draft.types.js";
+import { normalize } from "./normalize.js";
 
 const NOTE = "Kajian rutin Jumat di Masjid Syamsul Ulum, tema kepemimpinan Islam";
 const TODAY = "2026-11-29";

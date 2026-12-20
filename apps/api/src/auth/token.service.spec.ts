@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { JwtService } from "@nestjs/jwt";
-import { TokenService } from "./token.service";
+import { TokenService } from "./token.service.js";
 
 describe("TokenService", () => {
   const jwt = new JwtService({

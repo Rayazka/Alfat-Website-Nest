@@ -7,7 +7,7 @@ import {
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { Request } from "express";
-import { TokenPayload } from "../../auth/token.service";
+import { TokenPayload } from "../../auth/token.service.js";
 
 type RequestWithUser = Request & { user?: TokenPayload };
 

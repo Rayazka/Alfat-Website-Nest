@@ -1,4 +1,4 @@
-import { ValidatedBody } from "../common/validated-body";
+import { ValidatedBody } from "../common/validated-body.js";
 import {
   Inject,
   Controller,
@@ -11,11 +11,11 @@ import {
 } from "@nestjs/common";
 import { ThrottlerGuard } from "@nestjs/throttler";
 import { Request } from "express";
-import { JwtAuthGuard } from "../common/guards/jwt-auth.guard";
-import { TokenPayload } from "./token.service";
-import { AuthService } from "./auth.service";
-import { LoginDto } from "./dto/login.dto";
-import { RegisterDto } from "./dto/register.dto";
+import { JwtAuthGuard } from "../common/guards/jwt-auth.guard.js";
+import { TokenPayload } from "./token.service.js";
+import { AuthService } from "./auth.service.js";
+import { LoginDto } from "./dto/login.dto.js";
+import { RegisterDto } from "./dto/register.dto.js";
 
 @Controller("auth")
 export class AuthController {

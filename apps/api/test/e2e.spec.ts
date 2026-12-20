@@ -3,10 +3,10 @@ import { Test } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 import helmet from "helmet";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { ArticlesModule } from "../src/articles/articles.module";
-import { AuthModule } from "../src/auth/auth.module";
-import { Article } from "../src/database/entities/article.entity";
-import { User } from "../src/database/entities/user.entity";
+import { ArticlesModule } from "../src/articles/articles.module.js";
+import { AuthModule } from "../src/auth/auth.module.js";
+import { Article } from "../src/database/entities/article.entity.js";
+import { User } from "../src/database/entities/user.entity.js";
 
 type UserRow = {
   id: string;

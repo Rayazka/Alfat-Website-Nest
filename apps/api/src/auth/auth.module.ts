@@ -3,11 +3,11 @@ import { ConfigModule, ConfigService } from "@nestjs/config";
 import { JwtModule } from "@nestjs/jwt";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import { User } from "../database/entities/user.entity";
-import { AuthController } from "./auth.controller";
-import { AuthService } from "./auth.service";
-import { PasswordService } from "./password.service";
-import { TokenService } from "./token.service";
+import { User } from "../database/entities/user.entity.js";
+import { AuthController } from "./auth.controller.js";
+import { AuthService } from "./auth.service.js";
+import { PasswordService } from "./password.service.js";
+import { TokenService } from "./token.service.js";
 
 @Module({
   imports: [

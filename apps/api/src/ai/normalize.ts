@@ -3,7 +3,7 @@ import {
   ARTICLE_LIMITS,
   type ArticleCategory,
   type ArticleDraft,
-} from "./article-draft.types";
+} from "./article-draft.types.js";
 
 const FALLBACK_JUDUL = "Draf Artikel AI";
 const FALLBACK_KATEGORI: ArticleCategory = "Berita Kegiatan";

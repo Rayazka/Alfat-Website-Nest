@@ -3,9 +3,9 @@ import { Test } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 import { JwtService } from "@nestjs/jwt";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { AiModule } from "./ai.module";
-import { AuthModule } from "../auth/auth.module";
-import { User } from "../database/entities/user.entity";
+import { AiModule } from "./ai.module.js";
+import { AuthModule } from "../auth/auth.module.js";
+import { User } from "../database/entities/user.entity.js";
 
 const NOTE =
   "Kajian rutin Jumat di Masjid Syamsul Ulum membahas kepemimpinan Islam";

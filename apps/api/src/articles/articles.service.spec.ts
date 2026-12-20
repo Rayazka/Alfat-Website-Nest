@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Article } from "../database/entities/article.entity";
-import { ArticlesService } from "./articles.service";
+import { Article } from "../database/entities/article.entity.js";
+import { ArticlesService } from "./articles.service.js";
 
 class FakeRepository {
   rows: Article[] = [];

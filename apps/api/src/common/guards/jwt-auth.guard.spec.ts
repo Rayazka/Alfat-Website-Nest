@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import { JwtAuthGuard } from "./jwt-auth.guard";
+import { JwtAuthGuard } from "./jwt-auth.guard.js";
 
 function contextWith(authorization?: string) {
   const request: Record<string, unknown> = {

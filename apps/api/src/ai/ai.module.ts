@@ -1,8 +1,8 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { ThrottlerModule } from "@nestjs/throttler";
-import { AiController } from "./ai.controller";
-import { GroqProvider } from "./groq.provider";
+import { AiController } from "./ai.controller.js";
+import { GroqProvider } from "./groq.provider.js";
 
 @Module({
   imports: [

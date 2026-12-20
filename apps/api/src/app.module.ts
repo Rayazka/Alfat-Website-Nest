@@ -4,13 +4,13 @@ import {
   TypeOrmModule,
   type TypeOrmModuleOptions,
 } from "@nestjs/typeorm";
-import { InitialSchema1797724800000 } from "./database/initial-schema";
-import { validateEnvironment } from "./environment";
-import { ArticlesModule } from "./articles/articles.module";
-import { AuthModule } from "./auth/auth.module";
-import { AiModule } from "./ai/ai.module";
-import { Article } from "./database/entities/article.entity";
-import { User } from "./database/entities/user.entity";
+import { InitialSchema1797724800000 } from "./database/initial-schema.js";
+import { validateEnvironment } from "./environment.js";
+import { ArticlesModule } from "./articles/articles.module.js";
+import { AuthModule } from "./auth/auth.module.js";
+import { AiModule } from "./ai/ai.module.js";
+import { Article } from "./database/entities/article.entity.js";
+import { User } from "./database/entities/user.entity.js";
 
 @Module({
   imports: [

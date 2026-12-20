@@ -6,9 +6,9 @@ import {
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { User } from "../database/entities/user.entity";
-import { PasswordService } from "./password.service";
-import { TokenService } from "./token.service";
+import { User } from "../database/entities/user.entity.js";
+import { PasswordService } from "./password.service.js";
+import { TokenService } from "./token.service.js";
 
 @Injectable()
 export class AuthService {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PasswordService } from "./password.service";
+import { PasswordService } from "./password.service.js";
 
 describe("PasswordService", () => {
   const service = new PasswordService();

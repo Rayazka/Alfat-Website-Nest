@@ -1,4 +1,4 @@
-import { ValidatedBody } from "../common/validated-body";
+import { ValidatedBody } from "../common/validated-body.js";
 import {
   Inject,
   Controller,
@@ -10,10 +10,10 @@ import {
   Post,
   UseGuards,
 } from "@nestjs/common";
-import { JwtAuthGuard } from "../common/guards/jwt-auth.guard";
-import { ArticlesService } from "./articles.service";
-import { CreateArticleDto } from "./dto/create-article.dto";
-import { UpdateArticleDto } from "./dto/update-article.dto";
+import { JwtAuthGuard } from "../common/guards/jwt-auth.guard.js";
+import { ArticlesService } from "./articles.service.js";
+import { CreateArticleDto } from "./dto/create-article.dto.js";
+import { UpdateArticleDto } from "./dto/update-article.dto.js";
 
 @Controller("articles")
 export class ArticlesController {

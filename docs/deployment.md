@@ -11,7 +11,7 @@ Vercel mempertahankan awalan /api. NestJS memasangnya lewat setGlobalPrefix. Ser
 
 ## Konfigurasi
 
-- DATABASE_URL mengarah ke PostgreSQL terkelola. Gunakan database kosong untuk migrasi pertama, koneksi yang sesuai untuk serverless, dan database terpisah untuk preview.
+- Production memakai ALFATH_DATABASE_URL dari integrasi Neon. DATABASE_URL menjadi cadangan dan dipakai untuk pengembangan lokal. Gunakan database kosong untuk migrasi pertama, koneksi yang sesuai untuk serverless, dan database terpisah untuk preview.
 - JWT_SECRET harus acak dan minimal 32 karakter untuk production. GROQ_API_KEY diperlukan untuk draf AI. GROQ_MODEL memakai openai/gpt-oss-20b secara default. Simpan rahasia hanya di environment server.
 - Gunakan mode production di hosting. Jangan tetapkan PORT atau NEXT_PUBLIC_API_URL. CORS_ORIGIN opsional untuk satu origin tambahan yang tepercaya, tanpa path atau slash akhir.
 - TypeORM menjalankan migrasi tertunda saat startup production. Hindari startup paralel selama migrasi pertama. Saat pengembangan lokal, synchronize aktif. Jangan gunakan database production untuk vercel dev.

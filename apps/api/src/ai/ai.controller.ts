@@ -1,4 +1,4 @@
-import { ValidatedBody } from "../common/validated-body";
+import { ValidatedBody } from "../common/validated-body.js";
 import {
   Inject,
   Controller,
@@ -8,10 +8,10 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { ThrottlerGuard } from "@nestjs/throttler";
-import { JwtAuthGuard } from "../common/guards/jwt-auth.guard";
-import { AiDraftDto } from "./dto/ai-draft.dto";
-import { GroqProvider } from "./groq.provider";
-import { normalize } from "./normalize";
+import { JwtAuthGuard } from "../common/guards/jwt-auth.guard.js";
+import { AiDraftDto } from "./dto/ai-draft.dto.js";
+import { GroqProvider } from "./groq.provider.js";
+import { normalize } from "./normalize.js";
 
 @Controller("ai")
 export class AiController {

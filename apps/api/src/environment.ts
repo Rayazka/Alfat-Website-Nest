@@ -4,6 +4,10 @@ export function validateEnvironment(env: Record<string, string>) {
     throw new Error("NODE_ENV tidak valid");
   }
   const config: Record<string, string> = { ...env, NODE_ENV: mode };
+  // Vercel's Neon integration is scoped to production only.
+  if (mode === "production" && env.ALFATH_DATABASE_URL) {
+    config.DATABASE_URL = env.ALFATH_DATABASE_URL;
+  }
   for (const key of ["DATABASE_URL", "JWT_SECRET"]) {
     if (!config[key]?.trim()) throw new Error(key + " wajib diisi");
   }
